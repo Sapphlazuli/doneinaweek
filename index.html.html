@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Done in a Week — Launch Your Email List in 7 Days</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Instrument+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0e0c;
+    --ink-soft: #5a5852;
+    --ink-mute: #9a968f;
+    --paper: #f7f4ef;
+    --paper-warm: #ede9e2;
+    --paper-card: #fff9f3;
+    --accent: #c8622a;
+    --accent-light: #f2e4d8;
+    --rule: rgba(15,14,12,0.12);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Instrument Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--paper); color: var(--ink); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--paper); border-bottom: 1px solid var(--rule); padding: 0 2rem; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+  .nav-logo { font-family: var(--serif); font-size: 18px; font-weight: 600; letter-spacing: 0.02em; }
+  .nav-cta { background: var(--ink); color: var(--paper); font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 20px; border-radius: 2px; text-decoration: none; transition: opacity 0.2s; }
+  .nav-cta:hover { opacity: 0.8; }
+
+  section { padding: 6rem 2rem; max-width: 860px; margin: 0 auto; }
+
+  /* HERO */
+  .hero { padding-top: 10rem; padding-bottom: 5rem; max-width: 860px; margin: 0 auto; padding-left: 2rem; padding-right: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; border-bottom: 1px solid var(--rule); }
+  .eyebrow { font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 10px; }
+  .eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--accent); }
+  h1 { font-family: var(--serif); font-size: 64px; line-height: 1.0; font-weight: 300; margin-bottom: 1.5rem; }
+  h1 em { font-style: italic; font-weight: 300; }
+  h1 strong { font-weight: 600; }
+  .hero-body { font-size: 15px; color: var(--ink-soft); line-height: 1.75; margin-bottom: 2rem; max-width: 380px; }
+  .hero-right { padding-bottom: 0.5rem; }
+  .price-tag { font-family: var(--serif); font-size: 72px; font-weight: 600; line-height: 1; color: var(--ink); margin-bottom: 0.5rem; }
+  .price-sub { font-size: 13px; color: var(--ink-mute); margin-bottom: 2rem; line-height: 1.6; }
+  .hero-btn { display: block; width: 100%; background: var(--accent); color: #fff; text-align: center; text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 16px 24px; border-radius: 2px; transition: background 0.2s; margin-bottom: 1rem; }
+  .hero-btn:hover { background: #a84e1f; }
+  .hero-guarantee { font-size: 12px; color: var(--ink-mute); text-align: center; }
+
+  /* WEEK STRIP */
+  .week-strip { background: var(--ink); color: var(--paper); padding: 1.5rem 2rem; }
+  .week-inner { max-width: 860px; margin: 0 auto; display: flex; gap: 0; }
+  .day-pill { flex: 1; text-align: center; padding: 1rem 0.5rem; border-right: 1px solid rgba(247,244,239,0.1); }
+  .day-pill:last-child { border-right: none; }
+  .day-num { font-family: var(--serif); font-size: 28px; font-weight: 600; display: block; }
+  .day-label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.5; }
+
+  /* FOR WHO */
+  .for-who-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
+  .fw-card { background: var(--paper-card); border: 1px solid var(--rule); padding: 1.75rem; border-radius: 3px; }
+  .fw-card.yes { border-left: 3px solid var(--accent); }
+  .fw-card.no { border-left: 3px solid var(--ink-mute); }
+  .fw-title { font-family: var(--serif); font-size: 20px; font-weight: 600; margin-bottom: 1rem; }
+  .fw-list { list-style: none; }
+  .fw-list li { font-size: 14px; color: var(--ink-soft); padding: 6px 0; border-bottom: 1px solid var(--rule); line-height: 1.5; display: flex; gap: 10px; }
+  .fw-list li:last-child { border-bottom: none; }
+  .fw-list li::before { content: '→'; color: var(--accent); font-size: 12px; padding-top: 2px; flex-shrink: 0; }
+  .fw-card.no .fw-list li::before { content: '×'; color: var(--ink-mute); }
+
+  /* SECTION HEADERS */
+  .section-header { margin-bottom: 3rem; }
+  .section-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 10px; }
+  .section-eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--accent); }
+  h2 { font-family: var(--serif); font-size: 44px; font-weight: 300; line-height: 1.1; }
+  h2 em { font-style: italic; }
+
+  /* DELIVERABLES */
+  .deliverables { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+  .deliverable { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 1.5rem; padding: 1.5rem 1.75rem; border-bottom: 1px solid var(--rule); background: var(--paper-card); transition: background 0.15s; }
+  .deliverable:last-child { border-bottom: none; }
+  .deliverable:hover { background: var(--accent-light); }
+  .d-num { font-family: var(--serif); font-size: 36px; font-weight: 300; color: var(--ink-mute); line-height: 1; }
+  .d-title { font-size: 15px; font-weight: 500; margin-bottom: 3px; }
+  .d-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
+  .d-tag { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; background: var(--paper-warm); color: var(--ink-mute); padding: 4px 10px; border-radius: 2px; white-space: nowrap; }
+
+  /* PROCESS */
+  .process { background: var(--paper-warm); }
+  .process-inner { max-width: 860px; margin: 0 auto; padding: 6rem 2rem; }
+  .timeline { display: flex; flex-direction: column; gap: 0; margin-top: 3rem; }
+  .tl-item { display: grid; grid-template-columns: 80px 1fr; gap: 2rem; padding: 2rem 0; border-bottom: 1px solid var(--rule); }
+  .tl-item:last-child { border-bottom: none; }
+  .tl-day { font-family: var(--serif); font-size: 13px; font-weight: 600; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; padding-top: 4px; }
+  .tl-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .tl-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.6; }
+
+  /* TESTIMONIALS */
+  .testimonials-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
+  .testi-card { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 3px; padding: 2rem; display: flex; flex-direction: column; gap: 1.25rem; }
+  .testi-card.featured { grid-column: 1 / -1; border-left: 3px solid var(--accent); }
+  .testi-quote { font-family: var(--serif); font-size: 19px; font-style: italic; font-weight: 400; line-height: 1.6; color: var(--ink); }
+  .testi-card.featured .testi-quote { font-size: 22px; }
+  .testi-result { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-light); border-radius: 2px; padding: 6px 12px; }
+  .testi-result-text { font-size: 11px; font-weight: 500; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; }
+  .testi-author { display: flex; align-items: center; gap: 12px; padding-top: 0.5rem; border-top: 1px solid var(--rule); }
+  .testi-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--paper-warm); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 15px; font-weight: 600; color: var(--accent); flex-shrink: 0; }
+  .testi-name { font-size: 13px; font-weight: 500; }
+  .testi-handle { font-size: 11px; color: var(--ink-mute); }
+  .testi-stars { color: var(--accent); font-size: 12px; letter-spacing: 2px; }
+
+  /* OBJECTIONS */
+  .obj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
+  .obj-card { padding: 1.75rem; background: var(--paper-card); border: 1px solid var(--rule); border-radius: 3px; }
+  .obj-q { font-family: var(--serif); font-size: 18px; font-weight: 600; margin-bottom: 0.75rem; font-style: italic; }
+  .obj-a { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+
+  /* GUARANTEE */
+  .guarantee-section { background: var(--paper-warm); }
+  .guarantee-inner { max-width: 860px; margin: 0 auto; padding: 5rem 2rem; }
+  .guarantee-box { display: flex; gap: 2.5rem; align-items: flex-start; background: var(--paper-card); border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 3px; padding: 2.5rem; }
+  .guarantee-badge { flex-shrink: 0; width: 72px; height: 72px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; }
+  .guarantee-badge svg { width: 32px; height: 32px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .guarantee-title { font-family: var(--serif); font-size: 28px; font-weight: 600; margin-bottom: 0.75rem; line-height: 1.2; }
+  .guarantee-text { font-size: 14px; color: var(--ink-soft); line-height: 1.8; }
+  .guarantee-text strong { color: var(--ink); font-weight: 500; }
+
+  /* ABOUT */
+  .about-inner { display: grid; grid-template-columns: auto 1fr; gap: 2.5rem; align-items: start; margin-top: 3rem; }
+  .about-avatar { width: 100px; height: 100px; border-radius: 50%; background: var(--paper-warm); border: 2px solid var(--rule); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 36px; font-weight: 300; color: var(--accent); flex-shrink: 0; overflow: hidden; }
+  .about-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .about-title { font-family: var(--serif); font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
+  .about-name { font-family: var(--serif); font-size: 28px; font-weight: 600; margin-bottom: 0.75rem; line-height: 1.2; }
+  .about-bio { font-size: 14px; color: var(--ink-soft); line-height: 1.8; }
+
+  /* APPLY */
+  .apply-box { background: var(--ink); color: var(--paper); border-radius: 4px; padding: 3rem; margin-top: 3rem; }
+  .apply-top { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; padding-bottom: 2.5rem; margin-bottom: 2.5rem; border-bottom: 1px solid rgba(247,244,239,0.1); }
+  .apply-label { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(247,244,239,0.45); margin-bottom: 1.25rem; }
+  .apply-amount { font-family: var(--serif); font-size: 72px; font-weight: 600; line-height: 1; margin-bottom: 0.5rem; }
+  .apply-sub { font-size: 13px; color: rgba(247,244,239,0.55); margin-bottom: 2rem; line-height: 1.6; }
+  .apply-features { list-style: none; }
+  .apply-features li { font-size: 13px; padding: 8px 0; border-bottom: 1px solid rgba(247,244,239,0.08); display: flex; gap: 10px; align-items: flex-start; color: rgba(247,244,239,0.75); }
+  .apply-features li::before { content: '✓'; color: var(--accent); font-size: 11px; padding-top: 3px; flex-shrink: 0; }
+  .apply-right { display: flex; flex-direction: column; gap: 1rem; padding-top: 0.5rem; }
+  .spots-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(200,98,42,0.15); border: 1px solid rgba(200,98,42,0.3); border-radius: 2px; padding: 10px 16px; }
+  .spots-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; flex-shrink: 0; animation: pulse 1.8s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+  .spots-text { font-size: 12px; color: rgba(247,244,239,0.7); }
+  .guarantee-mini { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: rgba(247,244,239,0.04); border-radius: 2px; border: 1px solid rgba(247,244,239,0.1); }
+  .guarantee-mini-text { font-size: 12px; color: rgba(247,244,239,0.5); line-height: 1.5; }
+
+  /* TALLY FORM */
+  .tally-wrap { }
+  .tally-heading { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--paper); margin-bottom: 0.5rem; }
+  .tally-sub { font-size: 13px; color: rgba(247,244,239,0.5); margin-bottom: 1.5rem; line-height: 1.6; }
+  .tally-placeholder { background: rgba(255,255,255,0.04); border: 1px dashed rgba(247,244,239,0.15); border-radius: 3px; padding: 2.5rem; text-align: center; }
+  .tally-placeholder p { font-size: 13px; color: rgba(247,244,239,0.35); line-height: 1.8; }
+  .tally-placeholder code { font-size: 11px; background: rgba(255,255,255,0.07); padding: 3px 8px; border-radius: 2px; color: var(--accent); font-family: monospace; display: inline-block; margin-top: 0.5rem; }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--rule); padding: 2rem; text-align: center; font-size: 12px; color: var(--ink-mute); }
+
+  /* FADE IN */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 640px) {
+    .hero { grid-template-columns: 1fr; gap: 2rem; padding-top: 7rem; }
+    h1 { font-size: 44px; }
+    .price-tag, .apply-amount { font-size: 48px; }
+    .for-who-grid, .obj-grid, .apply-top, .testimonials-grid { grid-template-columns: 1fr; }
+    .testi-card.featured { grid-column: auto; }
+    .week-inner { flex-wrap: wrap; }
+    .day-pill { flex: 0 0 25%; }
+    .deliverable { grid-template-columns: 40px 1fr; }
+    .d-tag { display: none; }
+    .guarantee-box { flex-direction: column; gap: 1.5rem; }
+    .about-inner { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Done in a Week</div>
+  <a href="#apply" class="nav-cta">Apply now →</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left fade-in">
+    <p class="eyebrow">Email marketing sprint</p>
+    <h1>Launch your<br>list in <em>7 days.</em><br><strong>Done.</strong></h1>
+    <p class="hero-body">For founders with a 9-to-5 building a business that runs without them. We handle the entire setup — compliance, tech, copy, and launch plan — so you can stay focused on your career.</p>
+  </div>
+  <div class="hero-right fade-in" style="transition-delay: 0.15s;">
+    <div class="price-tag">$3,500</div>
+    <p class="price-sub">One-time investment.<br>Everything included. Nothing left to figure out.</p>
+    <a href="#apply" class="hero-btn">Apply to Launch Your List in 7 Days →</a>
+    <p class="hero-guarantee">Only 1 spot available per month · 30-day money-back guarantee</p>
+  </div>
+</div>
+
+<!-- WEEK STRIP -->
+<div class="week-strip">
+  <div class="week-inner">
+    <div class="day-pill"><span class="day-num">Day 1</span><span class="day-label">Compliance</span></div>
+    <div class="day-pill"><span class="day-num">Day 2</span><span class="day-label">ESP setup</span></div>
+    <div class="day-pill"><span class="day-num">Day 3</span><span class="day-label">Template</span></div>
+    <div class="day-pill"><span class="day-num">Day 4</span><span class="day-label">Copy</span></div>
+    <div class="day-pill"><span class="day-num">Day 5</span><span class="day-label">Automation</span></div>
+    <div class="day-pill"><span class="day-num">Day 6</span><span class="day-label">Opt-in page</span></div>
+    <div class="day-pill"><span class="day-num">Day 7</span><span class="day-label">Launch plan</span></div>
+  </div>
+</div>
+
+<!-- FOR WHO -->
+<section>
+  <div class="section-header fade-in">
+    <p class="section-eyebrow">Who this is for</p>
+    <h2>Built for the <em>founder in between.</em></h2>
+  </div>
+  <div class="for-who-grid fade-in">
+    <div class="fw-card yes">
+      <p class="fw-title">This is you ✓</p>
+      <ul class="fw-list">
+        <li>You have a 9-to-5 and a side business gaining traction</li>
+        <li>You've been meaning to start a newsletter for months</li>
+        <li>You want systems that run without you in them</li>
+        <li>You don't have time to learn MailerLite from YouTube</li>
+        <li>You're ready to invest in infrastructure that compounds</li>
+      </ul>
+    </div>
+    <div class="fw-card no">
+      <p class="fw-title">Not the right fit ×</p>
+      <ul class="fw-list">
+        <li>You want to do every step yourself as a learning exercise</li>
+        <li>You already have a working email setup you're happy with</li>
+        <li>You're not ready to send to a list in the next 30 days</li>
+        <li>You expect results without any content effort afterward</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERABLES -->
+<section style="padding-top: 0;">
+  <div class="section-header fade-in">
+    <p class="section-eyebrow">What you get</p>
+    <h2>Seven deliverables,<br><em>seven days.</em></h2>
+  </div>
+  <div class="deliverables fade-in">
+    <div class="deliverable">
+      <div class="d-num">01</div>
+      <div class="d-body">
+        <p class="d-title">Compliance setup</p>
+        <p class="d-desc">CAN-SPAM & GDPR foundations, privacy policy language, unsubscribe mechanics — protected from day one.</p>
+      </div>
+      <div class="d-tag">Day 1</div>
+    </div>
+    <div class="deliverable">
+      <div class="d-num">02</div>
+      <div class="d-body">
+        <p class="d-title">ESP configuration</p>
+        <p class="d-desc">Full platform setup: DNS authentication (SPF, DKIM, DMARC), domain warm-up plan, and third-party integrations.</p>
+      </div>
+      <div class="d-tag">Day 2</div>
+    </div>
+    <div class="deliverable">
+      <div class="d-num">03</div>
+      <div class="d-body">
+        <p class="d-title">Brand email template</p>
+        <p class="d-desc">A polished, mobile-responsive master template in your brand colours and fonts — ready to clone for every send.</p>
+      </div>
+      <div class="d-tag">Day 3</div>
+    </div>
+    <div class="deliverable">
+      <div class="d-num">04</div>
+      <div class="d-body">
+        <p class="d-title">Welcome sequence copy</p>
+        <p class="d-desc">3–5 emails written to onboard new subscribers, build trust, and lead them toward your offer — in your voice.</p>
+      </div>
+      <div class="d-tag">Day 4</div>
+    </div>
+    <div class="deliverable">
+      <div class="d-num">05</div>
+      <div class="d-body">
+        <p class="d-title">Welcome sequence setup</p>
+        <p class="d-desc">The sequence built and live inside your ESP. Triggers, delays, conditional logic — automated and tested.</p>
+      </div>
+      <div class="d-tag">Day 5</div>
+    </div>
+    <div class="deliverable">
+      <div class="d-num">06</div>
+      <div class="d-body">
+        <p class="d-title">Opt-in landing page</p>
+        <p class="d-desc">A conversion-focused page for your list — clear headline, compelling hook, connected form, live and ready to share.</p>
+      </div>
+      <div class="d-tag">Day 6</div>
+    </div>
+    <div class="deliverable" style="grid-template-columns: 64px 1fr;">
+      <div class="d-num">07</div>
+      <div class="d-body">
+        <p class="d-title">List launch plan — your first 100 subscribers</p>
+        <p class="d-desc">A custom 30-day strategy: which channels to use, what to post, how to convert your existing audience without being spammy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<div class="process">
+  <div class="process-inner">
+    <div class="section-header fade-in">
+      <p class="section-eyebrow">How it works</p>
+      <h2>Simple, <em>async-first</em> process.</h2>
+    </div>
+    <div class="timeline fade-in">
+      <div class="tl-item">
+        <div class="tl-day">Before</div>
+        <div class="tl-content">
+          <p class="tl-title">Kickoff call (60 min)</p>
+          <p class="tl-desc">We align on your brand, audience, offer, and goals. You get a questionnaire to complete beforehand so we don't waste a minute.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-day">Days 1–7</div>
+        <div class="tl-content">
+          <p class="tl-title">Async build with daily Loom updates</p>
+          <p class="tl-desc">Each day you get a short Loom walkthrough of what was built and why. Review at your own pace — no calls required, no calendar tetris.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-day">Day 7</div>
+        <div class="tl-content">
+          <p class="tl-title">Handover call (45 min)</p>
+          <p class="tl-desc">We walk through every deliverable, answer questions, and hand over full ownership. You leave knowing exactly how to run your list.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-day">After</div>
+        <div class="tl-content">
+          <p class="tl-title">30 days of async support</p>
+          <p class="tl-desc">Questions that come up after launch? Message us. We've got you covered for 30 days post-handover at no extra charge.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="section-header fade-in">
+    <p class="section-eyebrow">Real results</p>
+    <h2>Founders who <em>did the work.</em></h2>
+  </div>
+  <div class="testimonials-grid fade-in">
+    <div class="testi-card featured">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"My list is consistently growing with quality leads and I've gotten some sales too. I generated over 100 leads organically and I've generated 6 figures in revenue from the combination of my lead magnet and emails. Email marketing is a joy to me now — I even prefer it to showing up on social media."</p>
+      <div class="testi-result"><span class="testi-result-text">100+ organic leads · 6-figure revenue from email</span></div>
+      <div class="testi-author">
+        <div class="testi-avatar">P</div>
+        <div>
+          <p class="testi-name">Piriye Dima-Dede</p>
+          <p class="testi-handle">SGC Member</p>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"I launched my lead magnet, started my email list, and made a sale from the nurture sequence. You are literally handed all the tools to succeed and your questions are answered so you are not lost."</p>
+      <div class="testi-result"><span class="testi-result-text">List live · first sale from email</span></div>
+      <div class="testi-author">
+        <div class="testi-avatar">M</div>
+        <div>
+          <p class="testi-name">Maureen Ndegbu</p>
+          <p class="testi-handle">SGC Member</p>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"I started with just my ideas and was moved from ideation to implementation through guidance and proper feedback. Growing to 84 subscribers in less than 2 months organically — and I'm a proof that it works."</p>
+      <div class="testi-result"><span class="testi-result-text">84 subscribers in under 2 months</span></div>
+      <div class="testi-author">
+        <div class="testi-avatar">D</div>
+        <div>
+          <p class="testi-name">Diani Asein</p>
+          <p class="testi-handle">SGC Member</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OBJECTIONS -->
+<section style="padding-top: 0;">
+  <div class="section-header fade-in">
+    <p class="section-eyebrow">Common questions</p>
+    <h2>Honest answers to the <em>real concerns.</em></h2>
+  </div>
+  <div class="obj-grid fade-in">
+    <div class="obj-card">
+      <p class="obj-q">"I barely have time as it is."</p>
+      <p class="obj-a">That's exactly why this exists. Your total time commitment is roughly 3–4 hours across the week: one kickoff call, reviewing daily Looms, and a final handover. We do the building.</p>
+    </div>
+    <div class="obj-card">
+      <p class="obj-q">"Will this work for my niche?"</p>
+      <p class="obj-a">If you have something worth saying to an audience worth reaching, yes. We've built this for coaches, consultants, SaaS founders, service businesses, and content creators.</p>
+    </div>
+    <div class="obj-card">
+      <p class="obj-q">"I don't have an audience yet."</p>
+      <p class="obj-a">That's what the launch plan is for. Diani grew to 84 subscribers in under 2 months from zero. You don't need a following — we'll show you exactly how to get your first 100.</p>
+    </div>
+    <div class="obj-card">
+      <p class="obj-q">"I'm not a writer — can I really do email copy?"</p>
+      <p class="obj-a">We write your welcome sequence for you. And Piriye and Maureen both said the copy support was the unlock. You bring your voice; we bring the structure and the words.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<div class="guarantee-section">
+  <div class="guarantee-inner fade-in">
+    <div class="section-header">
+      <p class="section-eyebrow">Our promise</p>
+      <h2>We take the <em>risk off your plate.</em></h2>
+    </div>
+    <div class="guarantee-box">
+      <div class="guarantee-badge">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div>
+        <p class="guarantee-title">30-Day Money-Back Guarantee</p>
+        <p class="guarantee-text">We take <strong>full payment upfront</strong> because we're fully committed to delivering. But if within 30 days of your handover call you feel the work didn't deliver what was promised — you get every penny back. No awkward conversations, no hoops to jump through. We either earn your trust or we refund your investment. Simple.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section>
+  <div class="section-header fade-in">
+    <p class="section-eyebrow">Your adviser</p>
+    <h2>Who you're <em>working with.</em></h2>
+  </div>
+  <div class="about-inner fade-in">
+    <div class="about-avatar">
+      <!-- Replace the letter below with an <img> tag once you have a photo -->
+      S
+    </div>
+    <div>
+      <p class="about-title">Chief Email Adviser</p>
+      <p class="about-name">Dr. Sapphire</p>
+      <p class="about-bio">I've helped founders start, grow, and monetise their email list while still running their professional careers. I know what it's like to want a business that runs without you — and a well-built email system is exactly what makes that possible. Every founder who has gone through this process walked away with a live, working list and the confidence to keep growing it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY -->
+<section id="apply">
+  <div class="section-header fade-in">
+    <p class="section-eyebrow">Apply</p>
+    <h2>One spot. <em>Is it yours?</em></h2>
+  </div>
+  <div class="apply-box fade-in">
+    <div class="apply-top">
+      <div>
+        <p class="apply-label">Done in a Week — Email Marketing Sprint</p>
+        <div class="apply-amount">$3,500</div>
+        <p class="apply-sub">One-time. No monthly retainer.<br>No hidden extras. 30-day guarantee.</p>
+        <ul class="apply-features">
+          <li>Compliance setup & legal foundations</li>
+          <li>Full ESP configuration & authentication</li>
+          <li>Custom brand email template</li>
+          <li>Welcome sequence (3–5 emails) written for you</li>
+          <li>Automated welcome flow built & live</li>
+          <li>Opt-in landing page, live</li>
+          <li>Custom launch plan — first 100 subscribers</li>
+          <li>Daily Loom updates throughout</li>
+          <li>Kickoff + handover calls included</li>
+          <li>30 days async support post-launch</li>
+        </ul>
+      </div>
+      <div class="apply-right">
+        <div class="spots-badge">
+          <span class="spots-dot"></span>
+          <span class="spots-text">Only 1 spot available this month</span>
+        </div>
+        <div class="guarantee-mini">
+          <span style="font-size:18px;">🛡️</span>
+          <span class="guarantee-mini-text">30-day money-back guarantee.<br>Full payment. Full confidence.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TALLY FORM -->
+    <div class="tally-wrap">
+      <p class="tally-heading">Apply to Launch Your List in 7 Days</p>
+      <p class="tally-sub">Takes 3 minutes. We'll get back to you within 24 hours to confirm your spot.</p>
+      <!-- REPLACE THIS BLOCK with your Tally embed code -->
+      <div class="tally-placeholder">
+        <p>Your Tally form goes here.<br>
+        Go to <strong style="color:rgba(247,244,239,0.6)">tally.so</strong> → create your form → click Share → copy the embed code and paste it here replacing this div.<br><br>
+        <code>&lt;iframe data-tally-src="https://tally.so/embed/YOUR_FORM_ID" ...&gt;&lt;/iframe&gt;</code></p>
+      </div>
+      <!-- END TALLY BLOCK -->
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Done in a Week · Dr. Sapphire · Email marketing for founders who are already busy</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
